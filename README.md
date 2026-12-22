@@ -57,6 +57,7 @@ Predvolene do `Downloads/LanDrop`; zmeníš to v nastaveniach. Existujúci súbo
 | Zariadenia sa nevidia | Skontroluj, či sú v rovnakej sieti a či je LanDrop otvorený na oboch. Potom skús QR kód alebo IP adresu. |
 | „Zariadenie neodpovedá“ | Hosťovská Wi-Fi často izoluje zariadenia od seba. Použi hlavnú sieť alebo hotspot. |
 | „Port je blokovaný“ | Na PC nastav sieť ako súkromnú. Iný antivírus alebo firewall musí povoliť `landrop.exe`. |
+| PC sa odpojí od hotspotu | Windows sa mohol vrátiť na známu Wi-Fi. Vypni pri nej *Pripájať automaticky*, pripoj sa znova k hotspotu a v Prenosoch zvoľ *Pokračovať*. |
 | „V rôznych sieťach“ | Jedno zariadenie je možno na mobilných dátach, vo VPN alebo v inej Wi-Fi. |
 | „Nie je dosť miesta“ | Uvoľni miesto na prijímajúcom zariadení alebo zmeň priečinok. |
 | Prenos sa prerušil | LanDrop sa niekoľkokrát pripojí sám. Potom na odosielajúcom zariadení ťukni na *Pokračovať*; rozpracovaný prenos sa uchová 7 dní. |
