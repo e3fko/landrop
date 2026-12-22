@@ -109,8 +109,8 @@ Future<void> revealInWindows(String path) => Process.start('explorer.exe', [
 class SingleInstance {
   SingleInstance._(this._lock, this._server);
 
-  // Both stay referenced for the lifetime of the app.
-  // ignore: unused_field
+  // Must be read somewhere (see [release]): the release compiler removes unused
+  // fields, and a collected file would give up the lock.
   final RandomAccessFile _lock;
   final ServerSocket _server;
 
@@ -185,5 +185,8 @@ class SingleInstance {
     }
   }
 
-  Future<void> release() => _server.close();
+  Future<void> release() async {
+    await _server.close();
+    await _lock.close();
+  }
 }
