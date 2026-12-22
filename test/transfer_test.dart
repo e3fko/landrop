@@ -261,6 +261,10 @@ void main() {
     final file = await a.makeFile('x.bin', [1]);
     final t = await a.sendPaths(b, [file.path]);
     expect(await settled(t), TransferStatus.declined);
+    expect(t.error, ErrorCode.declined);
+    // Whoever declined must not read that the other device did.
+    expect(await settled(b.node.transfers.single), TransferStatus.declined);
+    expect(b.node.transfers.single.error, isNull);
     expect(b.received(), isEmpty);
   });
 

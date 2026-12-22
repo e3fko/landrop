@@ -900,12 +900,20 @@ class LanDropNode extends ChangeNotifier {
           final latest = await IncomingJournal.load(dataDir, id);
           await _discard(latest ?? journal);
         }
-        await _finish(transfer, switch (error.code) {
-          ErrorCode.cancelled ||
-          ErrorCode.connectionLost => TransferStatus.cancelled,
-          ErrorCode.declined => TransferStatus.declined,
-          _ => TransferStatus.failed,
-        }, error.code == ErrorCode.cancelled ? null : error.code);
+        await _finish(
+          transfer,
+          switch (error.code) {
+            ErrorCode.cancelled ||
+            ErrorCode.connectionLost => TransferStatus.cancelled,
+            ErrorCode.declined => TransferStatus.declined,
+            _ => TransferStatus.failed,
+          },
+          switch (error.code) {
+            // The status says it all when the user of this device decided.
+            ErrorCode.cancelled || ErrorCode.declined => null,
+            final code => code,
+          },
+        );
       }
       throw error;
     } finally {
