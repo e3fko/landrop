@@ -1,0 +1,31 @@
+name: landrop
+description: "Sends files over the local network between Windows and Android."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  # Certificates and signatures (pure Dart).
+  basic_utils: ^5.8.2
+  crypto: ^3.0.8
+  ffi: ^2.2.0
+  # Used on Windows; Android has its own pickers that do not copy files.
+  file_selector: ^1.1.0
+  # Android only: QR scanner.
+  mobile_scanner: ^7.5.1
+  path: ^1.9.1
+  path_provider: ^2.1.7
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
