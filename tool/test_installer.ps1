@@ -13,13 +13,20 @@ function Wait-Until([scriptblock]$test, [int]$seconds = 40) {
     return $false
 }
 
+# Unlike -Wait this ignores child processes and never hangs the build.
+function Invoke-Setup([string]$path) {
+    $p = Start-Process $path '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -PassThru
+    $null = $p.Handle
+    if (-not $p.WaitForExit(120000)) { throw "FAILED: $path did not finish" }
+    $p.ExitCode
+}
+
 $setup = (Get-ChildItem dist\*-windows-setup.exe).FullName
 $app = "$env:ProgramFiles\LanDrop\landrop.exe"
 $sendTo = "$env:APPDATA\Microsoft\Windows\SendTo\LanDrop.lnk"
 $data = "$env:APPDATA\LanDrop\LanDrop"
 
-$p = Start-Process $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -PassThru -Wait
-Assert ($p.ExitCode -eq 0) 'installer succeeds'
+Assert ((Invoke-Setup $setup) -eq 0) 'installer succeeds'
 Assert (Test-Path $app) 'program is installed'
 $rule = Get-NetFirewallRule -DisplayName LanDrop
 Assert (@($rule).Count -eq 1) 'one firewall rule exists'
@@ -53,8 +60,7 @@ Start-Sleep 3
 $first.Refresh()
 Assert (-not $first.HasExited) 'closing the window keeps the app in the tray'
 
-$uninstall = Start-Process "$env:ProgramFiles\LanDrop\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -PassThru -Wait
-Assert ($uninstall.ExitCode -eq 0) 'uninstaller succeeds'
+Assert ((Invoke-Setup "$env:ProgramFiles\LanDrop\unins000.exe") -eq 0) 'uninstaller succeeds'
 Assert (Wait-Until { -not (Test-Path $app) }) 'program is removed'
 Assert ($first.HasExited) 'running app is stopped'
 Assert (-not (Test-Path $sendTo)) 'Send to entry is removed'
