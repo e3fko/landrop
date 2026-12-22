@@ -20,7 +20,8 @@ Lenovo Idea Tab (Android 16), Samsung Galaxy A56 (Android 17) a PC s Windows 10,
 - Vypnutie a zapnutie Wi-Fi počas prenosu: pokračoval sám od prerušeného miesta, súčet sedí.
 - Tablet → mobil: priečinok s 11 súbormi a prázdnym podpriečinkom, prijatý z upozornenia pri aplikácii na pozadí.
 - Windows → Android cez Wi-Fi: 60 MB, súčet sedí.
-- Android → Windows: 60 MB, súčet sedí, ale **cez USB tunel**, nie cez Wi-Fi. Na PC nebol nainštalovaný LanDrop s pravidlom firewallu, aplikácia bola spustená z priečinka. Blokovaný port aplikácia správne ohlásila.
+- Po vydaní, s LanDropom 1.0.0 nainštalovaným na PC (Windows 10) z vydania: párovanie PC ↔ tablet a PC ↔ mobil, tablet → PC a mobil → PC po 100 MB, PC → tablet a PC → mobil po 60 MB, všetko cez Wi-Fi a súčty sedia.
+- Blokovaný port na PC aplikácia správne ohlásila (pred inštaláciou, bez pravidla firewallu).
 - Vlastný priečinok na ukladanie v Androide, otvorenie prijatého súboru z histórie, svetlý vzhľad na tablete.
 - Zdieľať z aplikácie Súbory (tablet), odmietnutie na mobile, zrušenie počas prenosu príjemcom; po zrušení nezostal čiastočný súbor.
 - Aktualizácia APK so zachovaním spárovania.
@@ -31,7 +32,6 @@ Lenovo Idea Tab (Android 16), Samsung Galaxy A56 (Android 17) a PC s Windows 10,
 
 Toto **nebolo overené** na skutočných zariadeniach:
 
-- [ ] Nainštaluj LanDrop na PC inštalátorom, sieť nastav ako *Súkromnú* a pošli súbor z mobilu na PC cez Wi-Fi.
 - [ ] Windows → Windows medzi dvoma počítačmi.
 - [ ] Windows 11.
 - [ ] Skutočný mobil s Androidom 10 až 15 (Android 10 bol skúšaný len v emulátore).
