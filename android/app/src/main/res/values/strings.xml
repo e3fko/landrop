@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0F766E</color>
+    <string name="channel_transfers">Transfers</string>
+    <string name="channel_offers">Incoming requests</string>
+</resources>
