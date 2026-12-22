@@ -21,6 +21,7 @@ Lenovo Idea Tab (Android 16), Samsung Galaxy A56 (Android 17) a PC s Windows 10,
 - Tablet → mobil: priečinok s 11 súbormi a prázdnym podpriečinkom, prijatý z upozornenia pri aplikácii na pozadí.
 - Windows → Android cez Wi-Fi: 60 MB, súčet sedí.
 - Po vydaní, s LanDropom 1.0.0 nainštalovaným na PC (Windows 10) z vydania: párovanie PC ↔ tablet a PC ↔ mobil, tablet → PC a mobil → PC po 100 MB, PC → tablet a PC → mobil po 60 MB, všetko cez Wi-Fi a súčty sedia.
+- Súbor 4,3 GB cez Wi-Fi (2,4 GHz) medzi PC a mobilom oboma smermi: 9 a 11 minút, súčty sedia, pamäť najviac 310 MB na mobile a 146 MB na PC.
 - Blokovaný port na PC aplikácia správne ohlásila (pred inštaláciou, bez pravidla firewallu).
 - Vlastný priečinok na ukladanie v Androide, otvorenie prijatého súboru z histórie, svetlý vzhľad na tablete.
 - Zdieľať z aplikácie Súbory (tablet), odmietnutie na mobile, zrušenie počas prenosu príjemcom; po zrušení nezostal čiastočný súbor.
@@ -37,7 +38,6 @@ Toto **nebolo overené** na skutočných zariadeniach:
 - [ ] Skutočný mobil s Androidom 10 až 15 (Android 10 bol skúšaný len v emulátore).
 - [ ] Párovanie naskenovaním QR kódu fotoaparátom (mobil ↔ mobil, mobil ↔ PC).
 - [ ] Prenos cez hotspot mobilu bez routera (mobil ↔ mobil, mobil ↔ PC).
-- [ ] Súbor väčší než 4 GB z PC na mobil a späť.
 - [ ] Pretiahnutie súborov a priečinka myšou do okna na Windows.
 - [ ] Pravé tlačidlo na súbore → *Odoslať* → *LanDrop*.
 - [ ] Ikona v lište: otvorenie, ukončenie; *Spúšťať s Windows* po reštarte PC.
