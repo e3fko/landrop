@@ -76,13 +76,11 @@ class _HomeScreenState extends State<HomeScreen> {
     _subscriptions
       ..add(app.offers.stream.listen(_showOffer))
       ..add(app.prompts.stream.listen(_showPrompt))
-      ..add(app.messages.stream.listen(_showMessage));
+      ..add(app.messages.stream.listen(_showMessage))
+      ..add(app.arrivals.stream.listen((_) => setState(() => _page = 0)));
     app.window
       ?..onHover = ((hovering) => setState(() => _dragging = hovering))
-      ..onDrop = (paths) {
-        setState(() => _page = 0);
-        app.addPaths(paths);
-      };
+      ..onDrop = app.addPaths;
   }
 
   @override

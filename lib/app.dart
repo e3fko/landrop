@@ -80,6 +80,9 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   final prompts = StreamController<PairPrompt>();
   final messages = StreamController<String>();
 
+  /// Files arrived from outside, so the page with devices should be shown.
+  final arrivals = StreamController<void>();
+
   final _openOffers = <String, IncomingOffer>{};
   SingleInstance? _instance;
   Timer? _serviceTimer;
@@ -263,8 +266,10 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
 
   // -------------------------------------------------------------- selection
 
-  Future<void> addPaths(List<String> paths) =>
-      _addFrom(() => collectLocal(paths));
+  Future<void> addPaths(List<String> paths) {
+    arrivals.add(null);
+    return _addFrom(() => collectLocal(paths));
+  }
 
   Future<void> pickFiles() => _addFrom(() async {
     final bridge = android;
@@ -298,6 +303,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     final (items, failed) = await android!.takeShared();
     if (failed) messages.add(strings.someFilesUnreadable);
     if (items.isEmpty) return;
+    arrivals.add(null);
     selection = [...selection, ...items];
     notifyListeners();
   }
