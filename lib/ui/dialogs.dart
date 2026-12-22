@@ -251,7 +251,9 @@ class _IpDialogState extends State<_IpDialog> {
         child: TextField(
           controller: _text,
           autofocus: true,
-          keyboardType: TextInputType.datetime,
+          // Numeric keyboards of some phones have no dot or colon.
+          keyboardType: TextInputType.url,
+          autocorrect: false,
           onSubmitted: (_) => _submit(),
           decoration: InputDecoration(
             hintText: '192.168.1.20',

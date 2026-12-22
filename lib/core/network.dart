@@ -24,7 +24,7 @@ Future<List<InternetAddress>> localAddresses() async {
 /// Parses `192.168.1.5` or `192.168.1.5:47820`.
 Endpoint? parseEndpoint(String text) {
   final match = RegExp(r'^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?$')
-      .firstMatch(text.trim());
+      .firstMatch(text.trim().replaceAll(',', '.'));
   if (match == null) return null;
   final host = InternetAddress.tryParse(match[1]!);
   final port = int.parse(match[2] ?? '$defaultPort');

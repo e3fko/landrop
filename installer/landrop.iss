@@ -51,13 +51,14 @@ Name: "{autodesktop}\LanDrop"; Filename: "{app}\landrop.exe"; Tasks: desktopicon
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "LanDrop"; Flags: uninsdeletevalue dontcreatekey
 
 [Run]
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""LanDrop"""; Flags: runhidden; StatusMsg: "{cm:Firewall}"
+; A dismissed Windows prompt leaves a blocking rule, which would win over ours.
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=all program=""{app}\landrop.exe"""; Flags: runhidden; StatusMsg: "{cm:Firewall}"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""LanDrop"" dir=in action=allow program=""{app}\landrop.exe"" profile=private enable=yes"; Flags: runhidden; StatusMsg: "{cm:Firewall}"
 Filename: "{app}\landrop.exe"; Description: "{cm:LaunchProgram,LanDrop}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/im landrop.exe /f"; Flags: runhidden; RunOnceId: "StopApp"
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""LanDrop"""; Flags: runhidden; RunOnceId: "FirewallRule"
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=all program=""{app}\landrop.exe"""; Flags: runhidden; RunOnceId: "FirewallRule"
 
 [UninstallDelete]
 Type: files; Name: "{usersendto}\LanDrop.lnk"

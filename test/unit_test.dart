@@ -50,6 +50,7 @@ void main() {
       port: defaultPort,
     ));
     expect(parseEndpoint('10.0.2.2:5000'), (host: '10.0.2.2', port: 5000));
+    expect(parseEndpoint('10,0,2,2')?.host, '10.0.2.2');
     for (final bad in [
       '',
       'host',
